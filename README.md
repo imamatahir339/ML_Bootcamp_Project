@@ -4,7 +4,7 @@ This was my final project for the Machine Learning Mastery Bootcamp (DevTown x M
 
 ## What's the project about?
 
-I used a customer retail dataset (features: Quantity, UnitPrice, Country) and built three classifiers — Logistic Regression, Decision Tree, and KNN. The goal wasn't just to get good accuracy, but to actually understand *why* each model behaves differently on the same data.
+I used a customer retail dataset (features: Quantity, UnitPrice, Country) and built three classifiers; Logistic Regression, Decision Tree, and KNN. The goal wasn't just to get good accuracy, but to actually understand *why* each model behaves differently on the same data.
 
 ## What I did, step by step
 
@@ -15,7 +15,7 @@ I used a customer retail dataset (features: Quantity, UnitPrice, Country) and bu
 
 ## Results
 
-Honestly, all three models came out pretty close to each other — all hovering around 88-89%. Logistic Regression edged out slightly on top.
+Honestly, all three models came out pretty close to each other, all hovering around 88-89%. Logistic Regression edged out slightly on top.
 
 | Model | Accuracy |
 |---|---|
@@ -27,7 +27,7 @@ The comparison graph is in the repo if you want to see it visually.
 
 ## What I actually learned
 
-Going through this project, I got comfortable with the full ML workflow — not just fitting a model and calling it done. Figuring out why the models give similar results on this dataset was the most interesting part honestly.
+Going through this project, I got comfortable with the full ML workflow, not just fitting a model and calling it done. Figuring out why the models give similar results on this dataset was the most interesting part honestly.
 
 ## Tech used
 
