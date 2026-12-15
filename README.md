@@ -1,37 +1,58 @@
-# ML Final Project — Comparing Classification Models on a Retail Dataset
+# Comparing Classification Models on a Retail Dataset
 
-This was my final project for the Machine Learning Mastery Bootcamp (DevTown x Microsoft Student Chapter - GNIT). The idea was simple: take one dataset and throw three different ML models at it to see how they each perform.
+Final project for the Machine Learning Mastery Bootcamp (DevTown x Microsoft Student Chapter, GNIT).
 
-## What's the project about?
+**Question:** can a customer's country be predicted from just the quantity and unit price of a purchase?
+I trained three scikit-learn classifiers on the same data and compared how they did.
 
-I used a customer retail dataset (features: Quantity, UnitPrice, Country) and built three classifiers; Logistic Regression, Decision Tree, and KNN. The goal wasn't just to get good accuracy, but to actually understand *why* each model behaves differently on the same data.
+## Dataset
 
-## What I did, step by step
+- A customer retail transactions CSV (`customer_retail csv file.csv`). It is **not included** in this repo.
+- **Features (inputs):** `Quantity`, `UnitPrice`
+- **Target (what is predicted):** `Country`, encoded to numbers with `LabelEncoder`
+- Rows with missing values are dropped.
 
-- Loaded and cleaned the dataset using Pandas (handled missing values, encoded categorical columns with LabelEncoder)
-- Visualized the customer distribution to understand the data before touching any model
-- Trained all three models and evaluated them using accuracy score and confusion matrix
-- Plotted a side-by-side accuracy comparison graph
+![Customer distribution](CustomerDistributionGraph.png)
+
+## Models
+
+| Model | Settings |
+|---|---|
+| Logistic Regression | `max_iter=1000` |
+| Decision Tree | `random_state=42` |
+| K-Nearest Neighbors | `n_neighbors=5` |
+
+All three use the same 80/20 train/test split (`random_state=42`) and are scored with accuracy on the test set.
 
 ## Results
 
-Honestly, all three models came out pretty close to each other, all hovering around 88-89%. Logistic Regression edged out slightly on top.
-
-| Model | Accuracy |
+| Model | Test accuracy |
 |---|---|
-| Logistic Regression | ~89% |
-| Decision Tree | ~88% |
-| KNN | ~88% |
+| Decision Tree | 89.03% |
+| Logistic Regression | 88.98% |
+| KNN | 88.52% |
 
-The comparison graph is in the repo if you want to see it visually.
+![Model accuracy comparison](ModelAccuracyComparisonGraph.png)
 
-## What I actually learned
+All three models land within about half a percentage point of each other. With only two numeric features, none of them has much extra information to work with, so their results end up very close.
 
-Going through this project, I got comfortable with the full ML workflow, not just fitting a model and calling it done. Figuring out why the models give similar results on this dataset was the most interesting part honestly.
+## Limitations and next steps
+
+- Accuracy alone can be misleading when one class is much more common than the others. The next step is to compare against a baseline that always predicts the most common country, and to look at per-class results (confusion matrix, precision and recall).
+- The features are not scaled, so Logistic Regression shows a convergence warning. Adding `StandardScaler` should fix this.
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook ML_FinalProject.ipynb
+```
+
+Put `customer_retail csv file.csv` in the same folder as the notebook, then run all cells.
 
 ## Tech used
 
-Python, Pandas, scikit-learn, Matplotlib
+Python, pandas, scikit-learn, Matplotlib, Jupyter Notebook
 
 ---
 
